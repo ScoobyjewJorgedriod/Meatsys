@@ -1,0 +1,43 @@
+ <!-- Edit/Add Profile Modal -->
+            <div id="profileModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeProfileModal()">&times;</span>
+                    <h2 id="profileModalTitle">Edit Profile</h2>
+                    <form id="profileForm" onsubmit="handleSaveProfile(event)">
+                        <div style="text-align:center; margin-bottom:20px;">
+                            <div style="position:relative; display:inline-block;">
+                                <img id="profilePicturePreview" src="" alt="Profile Picture" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #ddd; background:#f0f0f0;">
+                                <label for="profilePictureInput" style="position:absolute; bottom:0; right:0; background:#5e6eff; color:white; border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; border:2px solid white;">
+                                    📷
+                                </label>
+                                <input type="file" id="profilePictureInput" name="profilePicture" accept="image/*" style="display:none;" onchange="previewProfilePicture(event)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalName">Name:</label>
+                            <input type="text" id="profileModalName" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalEmail">Email:</label>
+                            <input type="email" id="profileModalEmail" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalPhone">Phone:</label>
+                            <input type="tel" id="profileModalPhone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalRole">Role:</label>
+                            <select id="profileModalRole" name="role" disabled>
+                                <option value="customer">Customer</option>
+                                <option value="staff">Staff</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <small style="color:#999; margin-top:4px; display:block;">Role cannot be changed</small>
+                        </div>
+                        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                            <button type="button" onclick="closeProfileModal()" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>

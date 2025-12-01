@@ -1,0 +1,18 @@
+<!-- Notify Request Confirmation Modal -->
+            <div id="notifyConfirmModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeNotifyConfirmationModal()">&times;</span>
+                    <h2>✓ Notification Request Saved</h2>
+                    <p style="margin-bottom:15px;">Your verification is complete! We will notify you via:</p>
+                    <div style="background:#f0f8ff; padding:12px; border-radius:6px; border-left:4px solid #0066cc; margin-bottom:15px;">
+                        <p style="margin:0; font-size:13px; color:#666;">
+                            <strong id="notifyConfirmMethod"></strong><br>
+                            <span id="notifyConfirmContact" style="color:#999;"></span>
+                        </p>
+                    </div>
+                    <p style="font-size:13px; color:#666; margin-bottom:15px;">You will receive a notification as soon as <strong id="notifyConfirmProductName"></strong> is back in stock.</p>
+                    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                        <button class="btn btn-primary" onclick="closeNotifyConfirmationModal()">OK</button>
+                    </div>
+                </div>
+            </div>

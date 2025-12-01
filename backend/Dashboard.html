@@ -1,0 +1,35 @@
+<!-- Dashboard -->
+    <div id="dashboardContainer" class="container">
+        <div class="dashboard">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <div class="logo-dashboard"> Mercado Meat Shop</div>
+                    <div class="user-menu">
+                        <span id="userRole" class="user-role" style="margin-right: 10px;"></span>
+                        <button id="notifBell" class="btn" onclick="showNotificationsModal()" title="Notifications" style="position:relative; min-width:40px; width:auto; padding:8px; margin-right:8px;">
+                            🔔 <span id="notifCount" style="position:absolute; top:-6px; right:-6px; background:#ff4d4f; color:#fff; border-radius:50%; padding:2px 6px; font-size:12px; display:none;"></span>
+                        </button>
+                        <span id="userName" class="user-name">User</span>
+                        <img id="navbarProfilePicture" src="" alt="Profile" style="width:40px; height:40px; border-radius:50%; object-fit:cover; margin:0 10px; display:none; border:2px solid #ddd; cursor:pointer;" onclick="showSection('profile')" title="Go to Profile">
+                        <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <ul class="menu">
+                        <li><a href="#" onclick="showSection('products')" class="menu-item active" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4V1M17 4V1M4 9H20M5 4H19C20.1046 4 21 4.89543 21 6V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V6C3 4.89543 3.89543 4 5 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Products</a></li>
+                        <li><a href="#" onclick="showSection('orders')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5M9 5H15M9 9H15M9 13H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> My Orders</a></li>
+                        <li id="cartMenuItem"><a href="#" onclick="showSection('cart')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H5L7.68 13.39C7.77144 13.8504 8.02191 14.264 8.38787 14.5583C8.75382 14.8526 9.2107 15.0131 9.68 15H19.4C19.8693 15.0131 20.3262 14.8526 20.6921 14.5583C21.0581 14.264 21.3086 13.8504 21.4 13.39L23 6H6M9 19C9 19.5304 8.78929 20.0391 8.41421 20.4142C8.03914 20.7893 7.53043 21 7 21C6.46957 21 5.96086 20.7893 5.58579 20.4142C5.21071 20.0391 5 19.5304 5 19M19 19C19 19.5304 18.7893 20.0391 18.4142 20.4142C18.0391 20.7893 17.5304 21 17 21C16.4696 21 15.9609 20.7893 15.5858 20.4142C15.2107 20.0391 15 19.5304 15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Cart</a></li>
+                        <li id="wishlistMenuItem"><a href="#" onclick="showSection('wishlist')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.84 4.61C21.5976 3.854 21.5976 2.608 20.84 1.85C20.0825 1.0924 18.8365 1.0924 18.079 1.85L12 7.929L5.921 1.85C5.1635 1.0924 3.9175 1.0924 3.16 1.85C2.4024 2.6076 2.4024 3.854 3.16 4.6116L9.239 10.69L3.16 16.769C2.4024 17.5265 2.4024 18.7725 3.16 19.53C3.9175 20.2876 5.1635 20.2876 5.921 19.53L12 13.451L18.079 19.53C18.8365 20.2876 20.0825 20.2876 20.84 19.53C21.5976 18.7725 21.5976 17.5265 20.84 16.769L14.761 10.69L20.84 4.61Z" fill="currentColor"/></svg> Wishlist</a></li>
+                        <li><a href="#" onclick="showSection('profile')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Profile</a></li>
+                        <li id="adminMenuItem" style="display:none;"><a href="#" onclick="showSection('adminPanel')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM10.5 16.5L6 12L7.41 10.59L10.5 13.67L16.59 7.59L18 9L10.5 16.5Z" fill="currentColor"/></svg> Admin Panel</a></li>
+                    </ul>
+                    
+                    <div class="sidebar-actions">
+                        <button class="btn btn-secondary" id="viewTrashBtnSidebar" onclick="viewTrash()" style="display:none; width: 100%; background: #f39c12; margin-top: 10px;">🗑️ Trash</button>
+                    </div>
+                </aside>
+
+                <main class="main-content">

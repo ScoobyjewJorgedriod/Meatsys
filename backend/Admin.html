@@ -1,0 +1,21 @@
+<!-- Admin Panel Section -->
+                    <section id="adminPanel" class="section">
+                        <h2>Admin Panel</h2>
+                        <div class="admin-container">
+                            <div class="admin-section">
+                                <h3>📊 Manage Products</h3>
+                                <div style="display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap;">
+                                    <div style="background:#e3f2fd; padding:15px; border-radius:8px; flex:1; min-width:200px;">
+                                        <div style="font-size:14px; color:#1976d2; margin-bottom:5px;">Total Products Sold</div>
+                                        <div id="totalProductsSold" style="font-size:32px; font-weight:bold; color:#1565c0;">0</div>
+                                    </div>
+                                    <div style="background:#f3e5f5; padding:15px; border-radius:8px; flex:1; min-width:200px;">
+                                        <div style="font-size:14px; color:#7b1fa2; margin-bottom:5px;">Total Revenue</div>
+                                        <div id="totalRevenue" style="font-size:32px; font-weight:bold; color:#6a1b9a;">₱0.00</div>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom:20px;">
+                                    <canvas id="salesChart" width="800" height="200"></canvas>
+                                </div>
+                                <!-- Admin action buttons removed per request -->
+                                <div id="adminProductsList" class="admin-list">

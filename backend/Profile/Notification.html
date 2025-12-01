@@ -1,0 +1,25 @@
+<!-- Profile Save Success Modal -->
+    <div id="profileSuccessModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color:#28a745; margin-bottom:15px;">✓ Profile Saved Successfully</h2>
+            <p style="margin-bottom:20px;">Your profile has been updated with the new information.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn btn-primary" onclick="closeProfileSuccessModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNotificationsModal()">&times;</span>
+            <h2>Notifications</h2>
+            <div id="notificationsList" style="max-height:60vh; overflow:auto; margin-top:12px;">
+                <!-- notifications will be rendered here -->
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                <button class="btn secondary" onclick="clearAllNotifications()">Clear All</button>
+                <button class="btn primary" onclick="closeNotificationsModal()">Close</button>
+            </div>
+        </div>
+    </div>

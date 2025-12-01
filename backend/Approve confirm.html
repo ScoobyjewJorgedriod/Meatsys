@@ -1,0 +1,30 @@
+<!-- Approval Confirmation Modal -->
+    <div id="approveModal" class="modal">
+        <div class="modal-content approve-modal">
+            <span class="close" onclick="closeApproveModal()">&times;</span>
+            <h2>Approve Order</h2>
+            <p>Are you sure you want to approve order <strong id="approveModalOrderId">-</strong>?</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeApproveModal()">Cancel</button>
+                <button class="btn btn-primary" id="confirmApproveBtn">Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Order Confirmation Modal -->
+    <div id="cancelOrderModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close" onclick="closeCancelOrderModal()">&times;</span>
+            <h2 style="color: #ff4444; margin-bottom: 12px;">⚠️ Cancel Order</h2>
+            <p style="color: #666; margin-bottom: 16px;" id="cancelOrderMessage">Are you sure you want to cancel order <strong id="cancelOrderModalId">-</strong>? You can place a new order anytime.</p>
+            <div style="background: #fff3cd; padding: 12px; border-radius: 6px; border-left: 4px solid #ffc107; margin-bottom: 20px;">
+                <p style="margin: 0; color: #856404; font-size: 13px;">💡 Once cancelled, this order cannot be recovered. Refunds (if applicable) will be processed according to our policy.</p>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeCancelOrderModal()">Keep Order</button>
+                <button class="btn btn-danger" id="confirmCancelOrderBtn">Yes, Cancel Order</button>
+            </div>
+        </div>
+    </div>
+
+    

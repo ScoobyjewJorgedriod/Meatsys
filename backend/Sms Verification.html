@@ -1,0 +1,146 @@
+<!-- SMS Verification Code Modal -->
+    <div id="smsVerificationModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h2 style="text-align: center; margin-bottom: 8px;">📱 Enter Verification Code</h2>
+            <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">We sent a 6-digit code to your phone</p>
+            
+            <form id="smsVerificationForm" onsubmit="handleSMSVerification(event)">
+                <!-- Code Sent Confirmation -->
+                <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #4caf50;">
+                    <p style="margin: 0; font-size: 12px; color: #2e7d32; font-weight: 600;">✓ CODE SENT</p>
+                    <p id="smsPhoneDisplay" style="margin: 4px 0 0 0; font-size: 13px; color: #666;"></p>
+                </div>
+
+                <!-- Helpful Instructions -->
+                <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                    <p style="margin: 0; font-size: 13px; color: #856404;">
+                        💡 Check your SMS for the code. If it doesn't arrive, use the backup code shown in the alert above (855124).
+                    </p>
+                </div>
+
+                <!-- Verification Code Input -->
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #333;">Verification Code *</label>
+                    <input id="smsVerificationCode" type="text" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required style="width: 100%; padding: 14px; border: 2px solid #ddd; border-radius: 6px; font-size: 24px; text-align: center; letter-spacing: 6px; box-sizing: border-box; font-weight: 600;">
+                    <small style="display: block; color: #666; margin-top: 4px; text-align: center;">Enter 6 digits</small>
+                </div>
+
+                <!-- Error Message -->
+                <div id="smsVerificationError" style="display: none; background: #ffebee; padding: 12px; border-radius: 6px; border-left: 4px solid #d32f2f; margin-bottom: 16px;">
+                    <p id="smsVerificationErrorText" style="margin: 0; color: #d32f2f; font-size: 13px;">❌ Invalid code. Please try again.</p>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:24px;">
+                    <button type="button" onclick="closeSMSVerificationModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Verify Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alternative SMS Verification Form (Standalone) -->
+    <div id="smsCodePromptModal" class="modal">
+        <div class="modal-content" style="max-width: 500px; padding: 30px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+                <h2 style="margin: 0; font-size: 24px; color: #333;">Verify Your Phone Number</h2>
+            </div>
+
+            <form id="smsCodePromptForm" onsubmit="handleSMSCodePrompt(event)">
+                <!-- Phone Number Display -->
+                <div style="background: #e8f5e9; padding: 16px; border-radius: 8px; margin-bottom: 24px; border-left: 4px solid #4caf50; text-align: center;">
+                    <p style="margin: 0 0 4px 0; font-size: 12px; color: #2e7d32; font-weight: 600; text-transform: uppercase;">✓ Code Sent To</p>
+                    <p id="smsCodePromptPhone" style="margin: 4px 0 0 0; font-size: 16px; color: #1565c0; font-weight: 600;">+63 909 266 5143​06</p>
+                </div>
+
+                <!-- Code Input -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 12px; color: #333;">6-Digit Verification Code</label>
+                    <input id="smsCodePromptInput" type="text" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required style="width: 100%; padding: 16px; border: 2px solid #ddd; border-radius: 8px; font-size: 28px; text-align: center; letter-spacing: 8px; box-sizing: border-box; font-weight: 700; color: #000;">
+                </div>
+
+                <!-- Helper Text -->
+                <div style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin-bottom: 20px;">
+                    <p style="margin: 0; font-size: 12px; color: #666; line-height: 1.5;">
+                        <strong>Didn't receive the code?</strong><br>
+                        • Check your SMS inbox and spam folder<br>
+                        • If SMS fails, use the backup code from the alert: <strong id="smsCodeBackup">855124</strong>
+                    </p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="smsCodePromptError" style="display: none; background: #ffebee; padding: 12px; border-radius: 6px; margin-bottom: 16px; border-left: 4px solid #d32f2f;">
+                    <p id="smsCodePromptErrorText" style="margin: 0; color: #d32f2f; font-size: 13px; font-weight: 500;">❌ Invalid code. Please check and try again.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 28px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeSMSCodePromptModal()" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Verify Code</button>
+                </div>
+
+                <!-- Resend Link -->
+                <div style="text-align: center; margin-top: 16px;">
+                    <button type="button" style="background: none; border: none; color: #0066cc; cursor: pointer; text-decoration: underline; font-size: 13px;" onclick="resendSMSCode()">
+                        Resend Code
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shipping Address Prompt Form Modal -->
+    <div id="shippingAddressPromptModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShippingAddressPromptModal()">&times;</span>
+            <h2>Shipping Address</h2>
+            <form id="shippingAddressPromptForm" onsubmit="handleShippingAddressPrompt(event)">
+                <div class="form-group">
+                    <label for="promptAddressRecipient">Recipient Name:</label>
+                    <input type="text" id="promptAddressRecipient" name="recipient" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressPhone">Phone Number:</label>
+                    <input type="tel" id="promptAddressPhone" name="phone" placeholder="09xx-xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressStreet">Street Address:</label>
+                    <input type="text" id="promptAddressStreet" name="street" placeholder="House number, street name" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressBarangay">Barangay:</label>
+                    <input type="text" id="promptAddressBarangay" name="barangay" placeholder="Barangay" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressCity">City/Municipality:</label>
+                    <input type="text" id="promptAddressCity" name="city" placeholder="City" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressProvince">Province:</label>
+                    <input type="text" id="promptAddressProvince" name="province" placeholder="Province" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressZip">Zip Code:</label>
+                    <input type="text" id="promptAddressZip" name="zipCode" placeholder="Postal code" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressNotes">Delivery Instructions (optional):</label>
+                    <textarea id="promptAddressNotes" name="notes" placeholder="Special delivery instructions" rows="3" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd;"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                    <button type="button" onclick="closeShippingAddressPromptModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Button Size Settings removed -->
+
+    <script src="../api-server.js"></script>
+    <script src="../api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

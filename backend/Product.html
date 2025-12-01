@@ -1,0 +1,74 @@
+<!-- Products list will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>📦 All Orders</h3>
+                                    <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center;">
+                                        <input id="adminOrdersSearch" type="search" placeholder="Search all orders..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedAdminOrdersSearch(this.value)">
+                                        <div style="display:flex; gap:6px; align-items:center;">
+                                            <button id="adminPrevBtn" class="btn" onclick="changeAdminOrdersPage(-1)">◀ Prev</button>
+                                            <span id="adminOrdersPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                            <button id="adminNextBtn" class="btn" onclick="changeAdminOrdersPage(1)">Next ▶</button>
+                                        </div>
+                                    </div>
+                                    <div id="adminOrdersList" class="admin-list">
+                                        <!-- All orders will be loaded here -->
+                                    </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>👥 Manage Users</h3>
+                                <div id="adminUsersList" class="admin-list">
+                                    <!-- Users will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Products Section -->
+                    <section id="products" class="section active">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="margin: 0;">Available Products</h2>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <button class="btn btn-primary" id="addItemBtn" onclick="openAddProductModal()" style="display:none;">+ Add Item</button>
+                                <!-- Add button settings removed -->
+                            </div>
+                        </div>
+                        <div id="productFilters" style="margin-bottom:12px; display:flex; gap:8px; align-items:center;">
+                            <input id="productSearch" type="search" placeholder="Search products..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedSearch(this.value)">
+                            <button class="btn btn-primary" data-category="all" onclick="filterProducts('all')">All</button>
+                            <button class="btn btn-secondary" data-category="chicken" onclick="filterProducts('chicken')">Chicken</button>
+                            <button class="btn btn-secondary" data-category="duck" onclick="filterProducts('duck')">Duck</button>
+                            <button class="btn btn-secondary" data-category="cow" onclick="filterProducts('cow')">Cow</button>
+                            <button class="btn btn-secondary" data-category="pig" onclick="filterProducts('pig')">Pig</button>
+                        </div>
+
+                        <!-- Products pager (Prev / Page / Next) -->
+                        <div id="productsPager" style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:12px;">
+                            <div style="flex:1"></div>
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <button id="productsPrevBtn" class="btn" onclick="changeProductsPage(-1)">◀ Prev</button>
+                                <span id="productsPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                <button id="productsNextBtn" class="btn" onclick="changeProductsPage(1)">Next ▶</button>
+                            </div>
+                        </div>
+
+                        <div id="productsGrid" class="products-grid">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </section>
+
+                    <!-- Orders Section -->
+                    <section id="orders" class="section">
+                        <h2>My Orders</h2>
+                        <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center;">
+                            <input id="ordersSearch" type="search" placeholder="Search orders..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedOrdersSearch(this.value)">
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <button id="ordersPrevBtn" class="btn" onclick="changeOrdersPage(-1)">◀ Prev</button>
+                                <span id="ordersPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                <button id="ordersNextBtn" class="btn" onclick="changeOrdersPage(1)">Next ▶</button>
+                            </div>
+                        </div>
+                        <div id="ordersList" class="orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </section>

@@ -1,0 +1,68 @@
+<!-- Cart Section -->
+                    <section id="cart" class="section">
+                        <h2>Shopping Cart</h2>
+                        <div id="cartItems" class="cart-items">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                        <div id="cartSummary" class="cart-summary" style="display:none;">
+                            <h3>Order Summary</h3>
+                            <div class="promo-code-section">
+                                <input type="text" id="promoCodeInput" placeholder="Enter promo code" maxlength="20">
+                                <button class="btn btn-secondary" onclick="applyPromoCode()">Apply Code</button>
+                            </div>
+                            <div class="checkout-address-section" style="margin-top:12px;">
+                                <label for="shippingAddress"><strong>Shipping Address</strong></label>
+                                <textarea id="shippingAddress" placeholder="Enter delivery address" style="width:100%;min-height:60px;margin-top:6px;padding:8px;border-radius:6px;border:1px solid #ddd;"></textarea>
+                            </div>
+                            <div class="checkout-payment-section" style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+                                <label for="paymentMethod" style="margin:0; white-space:nowrap;"><strong>Payment</strong></label>
+                                <select id="paymentMethod" style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;">
+                                    <option value="cod">Cash on Delivery</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                    <option value="gcash">GCash</option>
+                                    <option value="paypal">PayPal</option>
+                                </select>
+                            </div>
+                            <div id="promoApplied" style="display:none; background: #d4edda; padding: 10px; border-radius: 5px; margin-bottom: 10px; color: #155724;">
+                                <span id="promoMessage"></span> <button onclick="removePromoCode()" style="background: none; border: none; color: #155724; cursor: pointer; text-decoration: underline;">Remove</button>
+                            </div>
+                            <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+                            <p id="discountLine" style="display:none; color: #28a745;">Discount: -<span id="discount">₱0.00</span></p>
+                            <p>Tax: <span id="tax">₱0.00</span></p>
+                            <p class="total">Total: <span id="total">₱0.00</span></p>
+                            <div style="margin:12px 0;">
+                                <label style="display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer;">
+                                    <input type="checkbox" id="agreeToTerms" style="width:18px; height:18px; cursor:pointer;">
+                                    <span>I agree to the <a href="#" onclick="return false;" style="text-decoration:underline; color:inherit;">Terms &amp; Conditions</a></span>
+                                </label>
+                                <div id="checkoutAgreementError" style="display:none; color:#d32f2f; font-size:13px; margin-top:8px;"></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="checkout()">Proceed to Checkout</button>
+                        </div>
+                    </section>
+
+                    <!-- Profile Section -->
+                    <section id="profile" class="section">
+                        <h2>My Profile</h2>
+                        <div class="profile-info">
+                            <div style="text-align:center; margin-bottom:20px;">
+                                <img id="profilePictureDisplay" src="" alt="Profile Picture" style="width:150px; height:150px; border-radius:50%; object-fit:cover; border:4px solid #ddd; background:#f0f0f0; display:none;">
+                                <div id="profilePictureEmpty" style="width:150px; height:150px; border-radius:50%; background:#e0e0e0; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:60px;">👤</div>
+                            </div>
+                            <div class="profile-field">
+                                <label>Name:</label>
+                                <p id="profileName">-</p>
+                            </div>
+                            <div class="profile-field">
+                                <label>Email:</label>
+                                <p id="profileEmail">-</p>
+                            </div>
+                            <div class="profile-field">
+                                <label>Phone:</label>
+                                <p id="profilePhone">-</p>
+                            </div>
+                            <div style="display:flex; gap:10px; margin-top:20px;">
+                                <button class="btn btn-secondary" onclick="openEditProfileModal()">Edit Profile</button>
+                            </div>
+                        </div>
+                    </section>

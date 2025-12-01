@@ -1,0 +1,97 @@
+<!-- Cart Added Modal -->
+    <div id="cartAddedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCartAddedModal()">&times;</span>
+            <h2>Item Added</h2>
+            <p id="cartAddedMessage">Item added to cart.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeCartAddedModal()">Continue</button>
+                <button class="btn btn-primary" onclick="proceedToBuy()">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDeleteConfirmModal()">&times;</span>
+            <h2>Confirm Delete</h2>
+            <p id="deleteConfirmMessage">Are you sure you want to delete this product? You can restore it from trash.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeDeleteConfirmModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete User Confirmation Modal -->
+    <div id="deleteUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDeleteUserModal()">&times;</span>
+            <h2>Delete User</h2>
+            <p id="deleteUserMessage">Are you sure you want to delete this user? This action cannot be undone.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeDeleteUserModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteUserBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restore Product Form Modal -->
+    <div id="restoreProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRestoreModal()">&times;</span>
+            <h2>Restore Product</h2>
+            <form id="restoreForm" onsubmit="event.preventDefault(); performRestoreFromForm();">
+                <input type="hidden" id="restoreProductId" value="">
+                <div class="form-group">
+                    <label for="restoreName">Product Name:</label>
+                    <input type="text" id="restoreName" required>
+                </div>
+                <div class="form-group">
+                    <label for="restoreDescription">Description:</label>
+                    <input type="text" id="restoreDescription">
+                </div>
+                <div class="form-group">
+                    <label for="restorePrice">Price:</label>
+                    <input type="number" id="restorePrice" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="restoreStock">Stock (quantity):</label>
+                    <input type="number" id="restoreStock" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="restoreKilos">Weight (kg):</label>
+                    <input type="number" id="restoreKilos" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="restoreCategory">Category:</label>
+                    <select id="restoreCategory">
+                        <option value="chicken">Chicken</option>
+                        <option value="duck">Duck</option>
+                        <option value="cow">Cow</option>
+                        <option value="pig">Pig</option>
+                        <option value="lamb">Lamb</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+                    <button class="btn btn-secondary" type="button" onclick="closeRestoreModal()">Cancel</button>
+                    <button class="btn btn-primary" type="submit">Restore</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Permanent Delete Confirmation Modal -->
+    <div id="permanentDeleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePermanentDeleteModal()">&times;</span>
+            <h2>Permanently Delete</h2>
+            <p id="permanentDeleteMessage">This will permanently delete the product. It cannot be restored!</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closePermanentDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmPermanentDeleteBtn">Delete Permanently</button>
+            </div>
+        </div>
+    </div>

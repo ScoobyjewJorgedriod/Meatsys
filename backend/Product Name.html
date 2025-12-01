@@ -1,0 +1,59 @@
+<!-- Product Name Display -->
+                        <div style="background: #f0f8ff; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #0066cc;">
+                            <p style="margin: 0; font-size: 12px; color: #0066cc; font-weight: 600;">PRODUCT</p>
+                            <p id="notifyProductName" style="margin: 4px 0 0 0; font-size: 16px; font-weight: 600; color: #333;"></p>
+                        </div>
+
+                        <!-- Step 1: Contact Information -->
+                        <div id="notifyStep1" style="display: block;">
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Your Name *</label>
+                                <input id="notifyName" type="text" placeholder="Enter your full name" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                            </div>
+
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Phone Number *</label>
+                                <input id="notifyPhone" type="tel" placeholder="09xx-xxx-xxxx" pattern="[0-9\-\+\s\(\)]{7,}" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                                <small style="display: block; color: #666; margin-top: 4px;">Format: 09xx-xxx-xxxx or +63 9xx xxx xxxx</small>
+                                <span id="phoneError" style="display: none; color: #d32f2f; font-size: 12px; margin-top: 4px;">❌ Please enter a valid phone number</span>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Email (Optional)</label>
+                                <input id="notifyEmail" type="email" placeholder="your@email.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                            </div>
+
+                            <button type="button" onclick="sendNotificationCode()" id="notifySendCodeBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 600;">
+                                📱 Send Verification Code
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Verification Code -->
+                        <div id="notifyStep2" style="display: none;">
+                            <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #4caf50;">
+                                <p style="margin: 0; font-size: 12px; color: #2e7d32; font-weight: 600;">✓ CODE SENT</p>
+                                <p id="notifyPhoneDisplay" style="margin: 4px 0 0 0; font-size: 13px; color: #666;"></p>
+                            </div>
+
+                            <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #ffc107;">
+                                <p style="margin: 0; font-size: 13px; color: #856404;">
+                                    📧 Check your SMS/Email for the 6-digit verification code. If it doesn't arrive within a few seconds, check the message above for the backup code.
+                                </p>
+                            </div>
+
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #333;">Enter 6-Digit Code *</label>
+                            <input id="notifyVerificationCode" type="text" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 20px; text-align: center; letter-spacing: 4px; box-sizing: border-box; margin-bottom: 8px;">
+                            
+                            <small id="notifyCodeError" style="display: none; color: #d32f2f; margin-bottom: 12px; display: block;">❌ Invalid code. Please try again.</small>
+
+                            <button type="submit" id="notifyVerifyBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 600; margin-bottom: 8px;">
+                                ✓ Verify & Save
+                            </button>
+                            
+                            <button type="button" onclick="resetNotifyForm()" class="btn btn-secondary" style="width: 100%; padding: 10px; font-size: 14px;">
+                                ← Back
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>

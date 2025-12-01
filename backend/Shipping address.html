@@ -1,0 +1,45 @@
+ <!-- Shipping Address Modal -->
+    <div id="shippingAddressModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShippingAddressModal()">&times;</span>
+            <h2>Please Enter a Shipping Address</h2>
+            <form id="shippingAddressForm" onsubmit="handleShippingAddress(event)">
+                <div class="form-group">
+                    <label for="addressRecipient">Recipient Name:</label>
+                    <input type="text" id="addressRecipient" name="recipient" placeholder="Full name of recipient" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressPhone">Phone Number:</label>
+                    <input type="tel" id="addressPhone" name="phone" placeholder="Contact number" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressStreet">Street Address:</label>
+                    <input type="text" id="addressStreet" name="street" placeholder="House number, street name" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressBarangay">Barangay:</label>
+                    <input type="text" id="addressBarangay" name="barangay" placeholder="Barangay name" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressCity">City/Municipality:</label>
+                    <input type="text" id="addressCity" name="city" placeholder="City or municipality" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressProvince">Province:</label>
+                    <input type="text" id="addressProvince" name="province" placeholder="Province" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressZipCode">Zip Code:</label>
+                    <input type="text" id="addressZipCode" name="zipCode" placeholder="Postal code" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressNotes">Delivery Instructions (optional):</label>
+                    <textarea id="addressNotes" name="notes" placeholder="Any special delivery instructions" rows="3" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd;"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                    <button type="button" onclick="closeShippingAddressModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Address</button>
+                </div>
+            </form>
+        </div>
+    </div>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Meat Shop - Meat Ordering System</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginContainer" class="container active">
+        <div class="login-box">
+            <div class="logo"> Mercado Meat Shop</div>
+            <h1>Meat Ordering System</h1>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="signup-link">Don't have an account? <a href="#" onclick="toggleSignup()">Sign up</a></p>
+            <p class="demo-link"><a href="#" onclick="demoLogin()">Try Demo</a></p>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupContainer" class="container">
+        <div class="login-box">
+            <div class="logo"> Meracdo Meat Shop</div>
+            <h1>Create Account</h1>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone:</label>
+                    <input type="tel" id="signupPhone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupRole">Account Type:</label>
+                    <select id="signupRole" name="role" required>
+                        <option value="customer">Customer</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password:</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+            <p class="signup-link">Already have an account? <a href="#" onclick="toggleSignup()">Login</a></p>
+            <div id="signupError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardContainer" class="container">
+        <div class="dashboard">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <div class="logo-dashboard"> Mercado Meat Shop</div>
+                    <div class="user-menu">
+                        <span id="userRole" class="user-role" style="margin-right: 10px;"></span>
+                        <button id="notifBell" class="btn" onclick="showNotificationsModal()" title="Notifications" style="position:relative; min-width:40px; width:auto; padding:8px; margin-right:8px;">
+                            🔔 <span id="notifCount" style="position:absolute; top:-6px; right:-6px; background:#ff4d4f; color:#fff; border-radius:50%; padding:2px 6px; font-size:12px; display:none;"></span>
+                        </button>
+                        <span id="userName" class="user-name">User</span>
+                        <img id="navbarProfilePicture" src="" alt="Profile" style="width:40px; height:40px; border-radius:50%; object-fit:cover; margin:0 10px; display:none; border:2px solid #ddd; cursor:pointer;" onclick="showSection('profile')" title="Go to Profile">
+                        <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <ul class="menu">
+                        <li><a href="#" onclick="showSection('products')" class="menu-item active" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4V1M17 4V1M4 9H20M5 4H19C20.1046 4 21 4.89543 21 6V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V6C3 4.89543 3.89543 4 5 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Products</a></li>
+                        <li id="ordersMenuItem" style="display:none;"><a href="#" onclick="showSection('orders')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5M9 5H15M9 9H15M9 13H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> My Orders</a></li>
+                        <li id="cartMenuItem" style="display:none;"><a href="#" onclick="showSection('cart')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H5L7.68 13.39C7.77144 13.8504 8.02191 14.264 8.38787 14.5583C8.75382 14.8526 9.2107 15.0131 9.68 15H19.4C19.8693 15.0131 20.3262 14.8526 20.6921 14.5583C21.0581 14.264 21.3086 13.8504 21.4 13.39L23 6H6M9 19C9 19.5304 8.78929 20.0391 8.41421 20.4142C8.03914 20.7893 7.53043 21 7 21C6.46957 21 5.96086 20.7893 5.58579 20.4142C5.21071 20.0391 5 19.5304 5 19M19 19C19 19.5304 18.7893 20.0391 18.4142 20.4142C18.0391 20.7893 17.5304 21 17 21C16.4696 21 15.9609 20.7893 15.5858 20.4142C15.2107 20.0391 15 19.5304 15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Cart</a></li>
+                        <li id="wishlistMenuItem" style="display:none;"><a href="#" onclick="showSection('wishlist')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.84 4.61C21.5976 3.854 21.5976 2.608 20.84 1.85C20.0825 1.0924 18.8365 1.0924 18.079 1.85L12 7.929L5.921 1.85C5.1635 1.0924 3.9175 1.0924 3.16 1.85C2.4024 2.6076 2.4024 3.854 3.16 4.6116L9.239 10.69L3.16 16.769C2.4024 17.5265 2.4024 18.7725 3.16 19.53C3.9175 20.2876 5.1635 20.2876 5.921 19.53L12 13.451L18.079 19.53C18.8365 20.2876 20.0825 20.2876 20.84 19.53C21.5976 18.7725 21.5976 17.5265 20.84 16.769L14.761 10.69L20.84 4.61Z" fill="currentColor"/></svg> Wishlist</a></li>
+                        <li id="profileMenuItem" style="display:none;"><a href="#" onclick="showSection('profile')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Profile</a></li>
+                        <li id="adminMenuItem" style="display:none;"><a href="#" onclick="showSection('adminPanel')" class="menu-item" style="display:flex; align-items:center; gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM10.5 16.5L6 12L7.41 10.59L10.5 13.67L16.59 7.59L18 9L10.5 16.5Z" fill="currentColor"/></svg> Admin Panel</a></li>
+                    </ul>
+                    
+                    <div class="sidebar-actions">
+                        <button class="btn btn-secondary" id="viewTrashBtnSidebar" onclick="viewTrash()" style="display:none; width: 100%; background: #f39c12; margin-top: 10px;">🗑️ Trash</button>
+                    </div>
+                </aside>
+
+                <main class="main-content">
+                    <!-- Admin Panel Section -->
+                    <section id="adminPanel" class="section">
+                        <h2>Admin Panel</h2>
+                        <div class="admin-container">
+                            <div class="admin-section">
+                                <div class="admin-split">
+                                    <div class="chart-panel">
+                                        <h3>📊 Sales Overview</h3>
+                                        <div style="display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap;">
+                                            <div style="background:#e3f2fd; padding:15px; border-radius:8px; flex:1; min-width:200px;">
+                                                <div style="font-size:14px; color:#1976d2; margin-bottom:5px;">Total Products Sold</div>
+                                                <div id="totalProductsSold" style="font-size:32px; font-weight:bold; color:#1565c0;">0</div>
+                                            </div>
+                                            <div style="background:#f3e5f5; padding:15px; border-radius:8px; flex:1; min-width:200px;">
+                                                <div style="font-size:14px; color:#7b1fa2; margin-bottom:5px;">Total Revenue</div>
+                                                <div id="totalRevenue" style="font-size:32px; font-weight:bold; color:#6a1b9a;">₱0.00</div>
+                                            </div>
+                                        </div>
+                                        <div style="margin-bottom:20px;">
+                                            <canvas id="salesChart" width="800" height="200"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="products-panel">
+                                        <h3>📦 Manage Products</h3>
+                                        <!-- Admin Products pager -->
+                                        <div id="adminProductsPager" style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:12px;">
+                                            <div style="flex:1"></div>
+                                            <div style="display:flex; gap:6px; align-items:center;">
+                                                <button id="adminProductsPrevBtn" class="btn" onclick="changeAdminProductsPage(-1)">◀ Prev</button>
+                                                <span id="adminProductsPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                                <button id="adminProductsNextBtn" class="btn" onclick="changeAdminProductsPage(1)">Next ▶</button>
+                                            </div>
+                                        </div>
+                                        <div id="adminProductsList" class="admin-list">
+                                            <!-- Products list will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>📦 All Orders</h3>
+                                    <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center;">
+                                        <input id="adminOrdersSearch" type="search" placeholder="Search all orders..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedAdminOrdersSearch(this.value)">
+                                        <div style="display:flex; gap:6px; align-items:center;">
+                                            <button id="adminPrevBtn" class="btn" onclick="changeAdminOrdersPage(-1)">◀ Prev</button>
+                                            <span id="adminOrdersPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                            <button id="adminNextBtn" class="btn" onclick="changeAdminOrdersPage(1)">Next ▶</button>
+                                        </div>
+                                    </div>
+                                    <div id="adminOrdersList" class="admin-list">
+                                        <!-- All orders will be loaded here -->
+                                    </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>👥 Manage Users</h3>
+                                <div id="adminUsersList" class="admin-list">
+                                    <!-- Users will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>🔔 Notification Requests</h3>
+                                <p style="font-size:13px; color:#666; margin-bottom:12px;">View and manage customer notification requests for out-of-stock products.</p>
+                                <div id="adminNotifyRequestsList" class="admin-list" style="max-height:400px; overflow:auto;">
+                                    <!-- Notification requests will be loaded here -->
+                                </div>
+                                <button class="btn btn-secondary" onclick="loadNotifyRequests()" style="margin-top:12px; width:100%;">🔄 Refresh Requests</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Products Section -->
+                    <section id="products" class="section active">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="margin: 0;">Available Products</h2>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <button class="btn btn-primary" id="addItemBtn" onclick="openAddProductModal()" style="display:none;">+ Add Item</button>
+                                <!-- Add button settings removed -->
+                            </div>
+                        </div>
+                        <div id="productFilters" style="margin-bottom:12px; display:flex; gap:8px; align-items:center;">
+                            <input id="productSearch" type="search" placeholder="Search products..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedSearch(this.value)">
+                            <button class="btn btn-primary" data-category="all" onclick="filterProducts('all')">All</button>
+                            <button class="btn btn-secondary" data-category="chicken" onclick="filterProducts('chicken')">Chicken</button>
+                            <button class="btn btn-secondary" data-category="duck" onclick="filterProducts('duck')">Duck</button>
+                            <button class="btn btn-secondary" data-category="cow" onclick="filterProducts('cow')">Cow</button>
+                            <button class="btn btn-secondary" data-category="pig" onclick="filterProducts('pig')">Pig</button>
+                        </div>
+
+                        <!-- Products pager (Prev / Page / Next) -->
+                        <div id="productsPager" style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:12px;">
+                            <div style="flex:1"></div>
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <button id="productsPrevBtn" class="btn" onclick="changeProductsPage(-1)">◀ Prev</button>
+                                <span id="productsPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                <button id="productsNextBtn" class="btn" onclick="changeProductsPage(1)">Next ▶</button>
+                            </div>
+                        </div>
+
+                        <div id="productsGrid" class="products-grid">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </section>
+
+                    <!-- Orders Section -->
+                    <section id="orders" class="section">
+                        <h2>My Orders</h2>
+                        <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center;">
+                            <input id="ordersSearch" type="search" placeholder="Search orders..." style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;" oninput="debouncedOrdersSearch(this.value)">
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <button id="ordersPrevBtn" class="btn" onclick="changeOrdersPage(-1)">◀ Prev</button>
+                                <span id="ordersPageIndicator" style="min-width:100px; text-align:center;">Page 1/1</span>
+                                <button id="ordersNextBtn" class="btn" onclick="changeOrdersPage(1)">Next ▶</button>
+                            </div>
+                        </div>
+                        <div id="ordersList" class="orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </section>
+
+                    <!-- Cart Section -->
+                    <section id="cart" class="section">
+                        <h2>Shopping Cart</h2>
+                        <div id="cartItems" class="cart-items">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                        <div id="cartSummary" class="cart-summary" style="display:none;">
+                            <h3>Order Summary</h3>
+                            <div class="promo-code-section">
+                                <input type="text" id="promoCodeInput" placeholder="Enter promo code" maxlength="20">
+                                <button class="btn btn-secondary" onclick="applyPromoCode()">Apply Code</button>
+                            </div>
+                            <div class="checkout-address-section" style="margin-top:12px;">
+                                <label for="shippingAddress"><strong>Shipping Address</strong></label>
+                                <textarea id="shippingAddress" placeholder="Enter delivery address" style="width:100%;min-height:60px;margin-top:6px;padding:8px;border-radius:6px;border:1px solid #ddd;"></textarea>
+                            </div>
+                            <div class="checkout-payment-section" style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+                                <label for="paymentMethod" style="margin:0; white-space:nowrap;"><strong>Payment</strong></label>
+                                <select id="paymentMethod" style="flex:1; padding:8px; border-radius:6px; border:1px solid #ddd;">
+                                    <option value="cod">Cash on Delivery</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                    <option value="gcash">GCash</option>
+                                    <option value="paypal">PayPal</option>
+                                </select>
+                            </div>
+                            <div id="promoApplied" style="display:none; background: #d4edda; padding: 10px; border-radius: 5px; margin-bottom: 10px; color: #155724;">
+                                <span id="promoMessage"></span> <button onclick="removePromoCode()" style="background: none; border: none; color: #155724; cursor: pointer; text-decoration: underline;">Remove</button>
+                            </div>
+                            <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+                            <p id="discountLine" style="display:none; color: #28a745;">Discount: -<span id="discount">₱0.00</span></p>
+                            <p>Tax: <span id="tax">₱0.00</span></p>
+                            <p class="total">Total: <span id="total">₱0.00</span></p>
+                            <div style="margin:12px 0;">
+                                <label style="display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer;">
+                                    <input type="checkbox" id="agreeToTerms" style="width:18px; height:18px; cursor:pointer;">
+                                    <span>I agree to the <a href="#" onclick="return false;" style="text-decoration:underline; color:inherit;">Terms &amp; Conditions</a></span>
+                                </label>
+                                <div id="checkoutAgreementError" style="display:none; color:#d32f2f; font-size:13px; margin-top:8px;"></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="checkout()">Proceed to Checkout</button>
+                        </div>
+                    </section>
+
+                    <!-- Profile Section -->
+                    <section id="profile" class="section">
+                        <h2>My Profile</h2>
+                        <div class="profile-info">
+                            <div style="text-align:center; margin-bottom:20px;">
+                                <img id="profilePictureDisplay" src="" alt="Profile Picture" style="width:150px; height:150px; border-radius:50%; object-fit:cover; border:4px solid #ddd; background:#f0f0f0; display:none;">
+                                <div id="profilePictureEmpty" style="width:150px; height:150px; border-radius:50%; background:#e0e0e0; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:60px;">👤</div>
+                            </div>
+                            <div class="profile-field">
+                                <label>Name:</label>
+                                <p id="profileName">-</p>
+                            </div>
+                            <div class="profile-field">
+                                <label>Email:</label>
+                                <p id="profileEmail">-</p>
+                            </div>
+                            <div class="profile-field">
+                                <label>Phone:</label>
+                                <p id="profilePhone">-</p>
+                            </div>
+                            <div style="display:flex; gap:10px; margin-top:20px;">
+                                <button class="btn btn-secondary" onclick="openEditProfileModal()">Edit Profile</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Wishlist Section -->
+                    <section id="wishlist" class="section">
+                        <h2>❤️ My Wishlist</h2>
+                        <div id="wishlistContainer" class="wishlist-container">
+                            <div class="empty-message">Your wishlist is empty</div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="productForm" onsubmit="handleAddProduct(event)">
+                <input type="hidden" id="editingProductId" value="">
+                <div class="form-group">
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" name="name" required>
+                </div>
+                <div class="form-group" id="productImageGroup">
+                    <label for="productImage">Product Image:</label>
+                    <input type="file" id="productImage" name="image" accept="image/*">
+                    <div id="imagePreview" style="margin-top: 10px; display: none;">
+                        <img id="previewImg" style="max-width: 150px; max-height: 150px; border-radius: 5px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description:</label>
+                    <input type="text" id="productDescription" name="description" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price:</label>
+                    <input type="number" id="productPrice" name="price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category:</label>
+                    <select id="productCategory" name="category" required>
+                        <option value="chicken">Chicken</option>
+                        <option value="duck">Duck</option>
+                        <option value="cow">Cow</option>
+                        <option value="pig">Pig</option>
+                        <option value="lamb">Lamb</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock (quantity):</label>
+                    <input type="number" id="productStock" name="stock" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="productKilos">Weight (kg):</label>
+                    <input type="number" id="productKilos" name="kilos" step="0.01" min="0" value="0">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Trash Modal -->
+    <div id="trashModal" class="modal">
+        <div class="modal-content trash-modal">
+            <span class="close" onclick="closeTrashModal()">&times;</span>
+            <h2>🗑️ Deleted Products</h2>
+            <div id="trashList" class="trash-list">
+                <!-- Deleted products will be loaded here -->
+            </div>
+            <div id="emptyTrash" class="empty-message" style="display: none; text-align: center; padding: 40px;">
+                <p>Trash is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderConfirmModal" class="modal">
+        <div class="modal-content order-confirm-modal">
+            <span class="close" onclick="closeOrderConfirmModal()">&times;</span>
+            <h2>Order Placed</h2>
+            <div style="margin-bottom: 10px;">
+                <strong>Order ID:</strong> <span id="orderModalId">-</span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Discount:</strong> <span id="orderModalDiscount">₱0.00</span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Tax:</strong> <span id="orderModalTax">₱0.00</span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Shipping Address:</strong>
+                <div id="orderModalAddress" style="margin-top:6px; font-weight:normal;">-</div>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Payment Method:</strong> <span id="orderModalPayment">-</span>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <strong>Total:</strong> <span id="orderModalTotal">₱0.00</span>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn btn-secondary" onclick="closeOrderConfirmModal()">Close</button>
+                <button class="btn btn-primary" onclick="viewOrdersFromModal()">View Orders</button>
+                <button class="btn btn-secondary" onclick="printOrderReceipt()">Print</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- Shipping Prompt Modal (appears when checkout missing address) -->
+        <div id="shippingPromptModal" class="modal">
+            <div class="modal-content">
+                <h3>Enter Shipping Details</h3>
+                <div id="shippingPromptError" class="error-message" style="display:none; margin-bottom:10px;"></div>
+                <form id="shippingPromptForm">
+                    <label for="promptShippingAddress">Shipping Address</label>
+                    <textarea id="promptShippingAddress" rows="3" placeholder="Enter your shipping address"></textarea>
+
+                    <label for="promptPaymentMethod">Payment Method</label>
+                    <select id="promptPaymentMethod">
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash</option>
+                        <option value="card">Card</option>
+                    </select>
+
+                    <div id="gcashQrContainer" style="display:none; margin-top:12px; text-align:center;">
+                        <p style="margin-bottom:8px; font-weight:600;">Scan to pay with GCash</p>
+                        <img id="gcashQr" src="../assets/gcash-qr.png" alt="GCash QR" style="max-width:220px; border:1px solid #eee; border-radius:8px; display:block; margin:0 auto;">
+                        <div style="margin-top:8px; color:#555; font-size:13px;">GCash: <strong>0917-XXX-XXXX</strong></div>
+                    </div>
+
+                    <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+                        <button type="button" onclick="closeShippingPromptModal()" class="btn">Cancel</button>
+                        <button type="submit" class="btn primary">Save & Continue</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+            <!-- Quantity/Stock Prompt Modal (appears when user requests more than available) -->
+            <div id="quantityPromptModal" class="modal">
+                <div class="modal-content">
+                    <h3>Adjust Quantity</h3>
+                    <div id="quantityPromptMsg" style="margin-bottom:10px;">You requested more items than available.</div>
+                    <form id="quantityPromptForm">
+                        <label for="promptQuantity">Quantity to add</label>
+                        <input id="promptQuantity" type="number" min="1" value="1" style="width:100%; padding:8px; margin-top:6px;">
+                        <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+                            <button type="button" onclick="closeQuantityPromptModal()" class="btn">Cancel</button>
+                            <button type="submit" class="btn primary">Add to Cart</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Notify Me Modal (collect contact details to notify when restocked) -->
+            <div id="notifyModal" class="modal">
+                <div class="modal-content" style="max-width: 450px;">
+                    <span class="close" onclick="closeNotifyModal()">&times;</span>
+                    <h2 style="text-align: center; margin-bottom: 8px;">📬 Notify Me</h2>
+                    <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">Get notified when this item is back in stock</p>
+                    
+                    <form id="notifyForm">
+                        <input type="hidden" id="notifyProductId">
+                        
+                        <!-- Product Name Display -->
+                        <div style="background: #f0f8ff; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #0066cc;">
+                            <p style="margin: 0; font-size: 12px; color: #0066cc; font-weight: 600;">PRODUCT</p>
+                            <p id="notifyProductName" style="margin: 4px 0 0 0; font-size: 16px; font-weight: 600; color: #333;"></p>
+                        </div>
+
+                        <!-- Step 1: Contact Information -->
+                        <div id="notifyStep1" style="display: block;">
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Your Name *</label>
+                                <input id="notifyName" type="text" placeholder="Enter your full name" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                            </div>
+
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Phone Number *</label>
+                                <input id="notifyPhone" type="tel" placeholder="09xx-xxx-xxxx" pattern="[0-9\-\+\s\(\)]{7,}" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                                <small style="display: block; color: #666; margin-top: 4px;">Format: 09xx-xxx-xxxx or +63 9xx xxx xxxx</small>
+                                <span id="phoneError" style="display: none; color: #d32f2f; font-size: 12px; margin-top: 4px;">❌ Please enter a valid phone number</span>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 6px; color: #333;">Email (Optional)</label>
+                                <input id="notifyEmail" type="email" placeholder="your@email.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                            </div>
+
+                            <button type="button" onclick="sendNotificationCode()" id="notifySendCodeBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 600;">
+                                📱 Send Verification Code
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Verification Code -->
+                        <div id="notifyStep2" style="display: none;">
+                            <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #4caf50;">
+                                <p style="margin: 0; font-size: 12px; color: #2e7d32; font-weight: 600;">✓ CODE SENT</p>
+                                <p id="notifyPhoneDisplay" style="margin: 4px 0 0 0; font-size: 13px; color: #666;"></p>
+                            </div>
+
+                            <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #ffc107;">
+                                <p style="margin: 0; font-size: 13px; color: #856404;">
+                                    📧 Check your SMS/Email for the 6-digit verification code. If it doesn't arrive within a few seconds, check the message above for the backup code.
+                                </p>
+                            </div>
+
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #333;">Enter 6-Digit Code *</label>
+                            <input id="notifyVerificationCode" type="text" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 20px; text-align: center; letter-spacing: 4px; box-sizing: border-box; margin-bottom: 8px;">
+                            
+                            <small id="notifyCodeError" style="display: none; color: #d32f2f; margin-bottom: 12px; display: block;">❌ Invalid code. Please try again.</small>
+
+                            <button type="submit" id="notifyVerifyBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 600; margin-bottom: 8px;">
+                                ✓ Verify & Save
+                            </button>
+                            
+                            <button type="button" onclick="resetNotifyForm()" class="btn btn-secondary" style="width: 100%; padding: 10px; font-size: 14px;">
+                                ← Back
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit/Add Profile Modal -->
+            <div id="profileModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeProfileModal()">&times;</span>
+                    <h2 id="profileModalTitle">Edit Profile</h2>
+                    <form id="profileForm" onsubmit="handleSaveProfile(event)">
+                        <div style="text-align:center; margin-bottom:20px;">
+                            <div style="position:relative; display:inline-block;">
+                                <img id="profilePicturePreview" src="" alt="Profile Picture" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #ddd; background:#f0f0f0;">
+                                <label for="profilePictureInput" style="position:absolute; bottom:0; right:0; background:#5e6eff; color:white; border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; border:2px solid white;">
+                                    📷
+                                </label>
+                                <input type="file" id="profilePictureInput" name="profilePicture" accept="image/*" style="display:none;" onchange="previewProfilePicture(event)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalName">Name:</label>
+                            <input type="text" id="profileModalName" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalEmail">Email:</label>
+                            <input type="email" id="profileModalEmail" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalPhone">Phone:</label>
+                            <input type="tel" id="profileModalPhone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileModalRole">Role:</label>
+                            <select id="profileModalRole" name="role" disabled>
+                                <option value="customer">Customer</option>
+                                <option value="staff">Staff</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <small style="color:#999; margin-top:4px; display:block;">Role cannot be changed</small>
+                        </div>
+                        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                            <button type="button" onclick="closeProfileModal()" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Notify Request Confirmation Modal -->
+            <div id="notifyConfirmModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeNotifyConfirmationModal()">&times;</span>
+                    <h2>✓ Notification Request Saved</h2>
+                    <p style="margin-bottom:15px;">Your verification is complete! We will notify you via:</p>
+                    <div style="background:#f0f8ff; padding:12px; border-radius:6px; border-left:4px solid #0066cc; margin-bottom:15px;">
+                        <p style="margin:0; font-size:13px; color:#666;">
+                            <strong id="notifyConfirmMethod"></strong><br>
+                            <span id="notifyConfirmContact" style="color:#999;"></span>
+                        </p>
+                    </div>
+                    <p style="font-size:13px; color:#666; margin-bottom:15px;">You will receive a notification as soon as <strong id="notifyConfirmProductName"></strong> is back in stock.</p>
+                    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                        <button class="btn btn-primary" onclick="closeNotifyConfirmationModal()">OK</button>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Approval Confirmation Modal -->
+    <div id="approveModal" class="modal">
+        <div class="modal-content approve-modal">
+            <span class="close" onclick="closeApproveModal()">&times;</span>
+            <h2>Approve Order</h2>
+            <p>Are you sure you want to approve order <strong id="approveModalOrderId">-</strong>?</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeApproveModal()">Cancel</button>
+                <button class="btn btn-primary" id="confirmApproveBtn">Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Order Confirmation Modal -->
+    <div id="cancelOrderModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close" onclick="closeCancelOrderModal()">&times;</span>
+            <h2 style="color: #ff4444; margin-bottom: 12px;">⚠️ Cancel Order</h2>
+            <p style="color: #666; margin-bottom: 16px;" id="cancelOrderMessage">Are you sure you want to cancel order <strong id="cancelOrderModalId">-</strong>? You can place a new order anytime.</p>
+            <div style="background: #fff3cd; padding: 12px; border-radius: 6px; border-left: 4px solid #ffc107; margin-bottom: 20px;">
+                <p style="margin: 0; color: #856404; font-size: 13px;">💡 Once cancelled, this order cannot be recovered. Refunds (if applicable) will be processed according to our policy.</p>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeCancelOrderModal()">Keep Order</button>
+                <button class="btn btn-danger" id="confirmCancelOrderBtn">Yes, Cancel Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Updated Modal -->
+    <div id="productUpdatedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductUpdatedModal()">&times;</span>
+            <h2 id="productUpdatedTitle">Product Updated</h2>
+            <p id="productUpdatedMessage">Product updated successfully!</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeProductUpdatedModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Added Modal -->
+    <div id="cartAddedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCartAddedModal()">&times;</span>
+            <h2>Item Added</h2>
+            <p id="cartAddedMessage">Item added to cart.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeCartAddedModal()">Continue</button>
+                <button class="btn btn-primary" onclick="proceedToBuy()">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDeleteConfirmModal()">&times;</span>
+            <h2>Confirm Delete</h2>
+            <p id="deleteConfirmMessage">Are you sure you want to delete this product? You can restore it from trash.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeDeleteConfirmModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete User Confirmation Modal -->
+    <div id="deleteUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDeleteUserModal()">&times;</span>
+            <h2>Delete User</h2>
+            <p id="deleteUserMessage">Are you sure you want to delete this user? This action cannot be undone.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeDeleteUserModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteUserBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restore Product Form Modal -->
+    <div id="restoreProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRestoreModal()">&times;</span>
+            <h2>Restore Product</h2>
+            <form id="restoreForm" onsubmit="event.preventDefault(); performRestoreFromForm();">
+                <input type="hidden" id="restoreProductId" value="">
+                <div class="form-group">
+                    <label for="restoreName">Product Name:</label>
+                    <input type="text" id="restoreName" required>
+                </div>
+                <div class="form-group">
+                    <label for="restoreDescription">Description:</label>
+                    <input type="text" id="restoreDescription">
+                </div>
+                <div class="form-group">
+                    <label for="restorePrice">Price:</label>
+                    <input type="number" id="restorePrice" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="restoreStock">Stock (quantity):</label>
+                    <input type="number" id="restoreStock" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="restoreKilos">Weight (kg):</label>
+                    <input type="number" id="restoreKilos" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="restoreCategory">Category:</label>
+                    <select id="restoreCategory">
+                        <option value="chicken">Chicken</option>
+                        <option value="duck">Duck</option>
+                        <option value="cow">Cow</option>
+                        <option value="pig">Pig</option>
+                        <option value="lamb">Lamb</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+                    <button class="btn btn-secondary" type="button" onclick="closeRestoreModal()">Cancel</button>
+                    <button class="btn btn-primary" type="submit">Restore</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Permanent Delete Confirmation Modal -->
+    <div id="permanentDeleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePermanentDeleteModal()">&times;</span>
+            <h2>Permanently Delete</h2>
+            <p id="permanentDeleteMessage">This will permanently delete the product. It cannot be restored!</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closePermanentDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmPermanentDeleteBtn">Delete Permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shipping Address Modal -->
+    <div id="shippingAddressModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShippingAddressModal()">&times;</span>
+            <h2>Please Enter a Shipping Address</h2>
+            <form id="shippingAddressForm" onsubmit="handleShippingAddress(event)">
+                <div class="form-group">
+                    <label for="addressRecipient">Recipient Name:</label>
+                    <input type="text" id="addressRecipient" name="recipient" placeholder="Full name of recipient" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressPhone">Phone Number:</label>
+                    <input type="tel" id="addressPhone" name="phone" placeholder="Contact number" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressStreet">Street Address:</label>
+                    <input type="text" id="addressStreet" name="street" placeholder="House number, street name" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressBarangay">Barangay:</label>
+                    <input type="text" id="addressBarangay" name="barangay" placeholder="Barangay name" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressCity">City/Municipality:</label>
+                    <input type="text" id="addressCity" name="city" placeholder="City or municipality" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressProvince">Province:</label>
+                    <input type="text" id="addressProvince" name="province" placeholder="Province" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressZipCode">Zip Code:</label>
+                    <input type="text" id="addressZipCode" name="zipCode" placeholder="Postal code" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressNotes">Delivery Instructions (optional):</label>
+                    <textarea id="addressNotes" name="notes" placeholder="Any special delivery instructions" rows="3" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd;"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                    <button type="button" onclick="closeShippingAddressModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Address</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Save Success Modal -->
+    <div id="profileSuccessModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color:#28a745; margin-bottom:15px;">✓ Profile Saved Successfully</h2>
+            <p style="margin-bottom:20px;">Your profile has been updated with the new information.</p>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn btn-primary" onclick="closeProfileSuccessModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNotificationsModal()">&times;</span>
+            <h2>Notifications</h2>
+            <div id="notificationsList" style="max-height:60vh; overflow:auto; margin-top:12px;">
+                <!-- notifications will be rendered here -->
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                <button class="btn secondary" onclick="clearAllNotifications()">Clear All</button>
+                <button class="btn primary" onclick="closeNotificationsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMS Verification Code Modal -->
+    <div id="smsVerificationModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h2 style="text-align: center; margin-bottom: 8px;">📱 Enter Verification Code</h2>
+            <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">We sent a 6-digit code to your phone</p>
+            
+            <form id="smsVerificationForm" onsubmit="handleSMSVerification(event)">
+                <!-- Code Sent Confirmation -->
+                <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #4caf50;">
+                    <p style="margin: 0; font-size: 12px; color: #2e7d32; font-weight: 600;">✓ CODE SENT</p>
+                    <p id="smsPhoneDisplay" style="margin: 4px 0 0 0; font-size: 13px; color: #666;"></p>
+                </div>
+
+                <!-- Helpful Instructions -->
+                <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                    <p style="margin: 0; font-size: 13px; color: #856404;">
+                        💡 Check your SMS for the code. If it doesn't arrive, use the backup code shown in the alert above (855124).
+                    </p>
+                </div>
+
+                <!-- Verification Code Input -->
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #333;">Verification Code *</label>
+                    <input id="smsVerificationCode" type="text" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required style="width: 100%; padding: 14px; border: 2px solid #ddd; border-radius: 6px; font-size: 24px; text-align: center; letter-spacing: 6px; box-sizing: border-box; font-weight: 600;">
+                    <small style="display: block; color: #666; margin-top: 4px; text-align: center;">Enter 6 digits</small>
+                </div>
+
+                <!-- Error Message -->
+                <div id="smsVerificationError" style="display: none; background: #ffebee; padding: 12px; border-radius: 6px; border-left: 4px solid #d32f2f; margin-bottom: 16px;">
+                    <p id="smsVerificationErrorText" style="margin: 0; color: #d32f2f; font-size: 13px;">❌ Invalid code. Please try again.</p>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:24px;">
+                    <button type="button" onclick="closeSMSVerificationModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Verify Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alternative SMS Verification Form (Standalone) -->
+    <div id="smsCodePromptModal" class="modal">
+        <div class="modal-content" style="max-width: 500px; padding: 30px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+                <h2 style="margin: 0; font-size: 24px; color: #333;">Verify Your Phone Number</h2>
+            </div>
+
+            <form id="smsCodePromptForm" onsubmit="handleSMSCodePrompt(event)">
+                <!-- Phone Number Display -->
+                <div style="background: #e8f5e9; padding: 16px; border-radius: 8px; margin-bottom: 24px; border-left: 4px solid #4caf50; text-align: center;">
+                    <p style="margin: 0 0 4px 0; font-size: 12px; color: #2e7d32; font-weight: 600; text-transform: uppercase;">✓ Code Sent To</p>
+                    <p id="smsCodePromptPhone" style="margin: 4px 0 0 0; font-size: 16px; color: #1565c0; font-weight: 600;">+63 909 266 5143​06</p>
+                </div>
+
+                <!-- Code Input -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 12px; color: #333;">6-Digit Verification Code</label>
+                    <input id="smsCodePromptInput" type="text" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required style="width: 100%; padding: 16px; border: 2px solid #ddd; border-radius: 8px; font-size: 28px; text-align: center; letter-spacing: 8px; box-sizing: border-box; font-weight: 700; color: #000;">
+                </div>
+
+                <!-- Helper Text -->
+                <div style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin-bottom: 20px;">
+                    <p style="margin: 0; font-size: 12px; color: #666; line-height: 1.5;">
+                        <strong>Didn't receive the code?</strong><br>
+                        • Check your SMS inbox and spam folder<br>
+                        • If SMS fails, use the backup code from the alert: <strong id="smsCodeBackup">855124</strong>
+                    </p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="smsCodePromptError" style="display: none; background: #ffebee; padding: 12px; border-radius: 6px; margin-bottom: 16px; border-left: 4px solid #d32f2f;">
+                    <p id="smsCodePromptErrorText" style="margin: 0; color: #d32f2f; font-size: 13px; font-weight: 500;">❌ Invalid code. Please check and try again.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 28px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeSMSCodePromptModal()" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Verify Code</button>
+                </div>
+
+                <!-- Resend Link -->
+                <div style="text-align: center; margin-top: 16px;">
+                    <button type="button" style="background: none; border: none; color: #0066cc; cursor: pointer; text-decoration: underline; font-size: 13px;" onclick="resendSMSCode()">
+                        Resend Code
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shipping Address Prompt Form Modal -->
+    <div id="shippingAddressPromptModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShippingAddressPromptModal()">&times;</span>
+            <h2>Shipping Address</h2>
+            <form id="shippingAddressPromptForm" onsubmit="handleShippingAddressPrompt(event)">
+                <div class="form-group">
+                    <label for="promptAddressRecipient">Recipient Name:</label>
+                    <input type="text" id="promptAddressRecipient" name="recipient" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressPhone">Phone Number:</label>
+                    <input type="tel" id="promptAddressPhone" name="phone" placeholder="09xx-xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressStreet">Street Address:</label>
+                    <input type="text" id="promptAddressStreet" name="street" placeholder="House number, street name" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressBarangay">Barangay:</label>
+                    <input type="text" id="promptAddressBarangay" name="barangay" placeholder="Barangay" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressCity">City/Municipality:</label>
+                    <input type="text" id="promptAddressCity" name="city" placeholder="City" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressProvince">Province:</label>
+                    <input type="text" id="promptAddressProvince" name="province" placeholder="Province" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressZip">Zip Code:</label>
+                    <input type="text" id="promptAddressZip" name="zipCode" placeholder="Postal code" required>
+                </div>
+                <div class="form-group">
+                    <label for="promptAddressNotes">Delivery Instructions (optional):</label>
+                    <textarea id="promptAddressNotes" name="notes" placeholder="Special delivery instructions" rows="3" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd;"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                    <button type="button" onclick="closeShippingAddressPromptModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Button Size Settings removed -->
+
+    <script src="../api-server.js"></script>
+    <script src="../api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

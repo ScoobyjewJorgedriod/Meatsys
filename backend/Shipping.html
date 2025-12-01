@@ -1,0 +1,29 @@
+<!-- Shipping Prompt Modal (appears when checkout missing address) -->
+        <div id="shippingPromptModal" class="modal">
+            <div class="modal-content">
+                <h3>Enter Shipping Details</h3>
+                <div id="shippingPromptError" class="error-message" style="display:none; margin-bottom:10px;"></div>
+                <form id="shippingPromptForm">
+                    <label for="promptShippingAddress">Shipping Address</label>
+                    <textarea id="promptShippingAddress" rows="3" placeholder="Enter your shipping address"></textarea>
+
+                    <label for="promptPaymentMethod">Payment Method</label>
+                    <select id="promptPaymentMethod">
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash</option>
+                        <option value="card">Card</option>
+                    </select>
+
+                    <div id="gcashQrContainer" style="display:none; margin-top:12px; text-align:center;">
+                        <p style="margin-bottom:8px; font-weight:600;">Scan to pay with GCash</p>
+                        <img id="gcashQr" src="../assets/gcash-qr.png" alt="GCash QR" style="max-width:220px; border:1px solid #eee; border-radius:8px; display:block; margin:0 auto;">
+                        <div style="margin-top:8px; color:#555; font-size:13px;">GCash: <strong>0917-XXX-XXXX</strong></div>
+                    </div>
+
+                    <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+                        <button type="button" onclick="closeShippingPromptModal()" class="btn">Cancel</button>
+                        <button type="submit" class="btn primary">Save & Continue</button>
+                    </div>
+                </form>
+            </div>
+        </div>
